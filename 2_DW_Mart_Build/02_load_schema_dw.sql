@@ -72,3 +72,13 @@ SELECT
 FROM
     read_csv('https://storage.googleapis.com/sql_de/skills_job_dim.csv',
     AUTO_DETECT = true);      
+
+
+SELECT 'Company dim' as table_name, count(*) as record_count FROM company_dim
+UNION ALL
+SELECT 'Skills dim',count(*) FROM skills_dim
+UNION ALL
+SELECT 'Job postings fact',count(*) FROM job_postings_fact
+UNION ALL
+SELECT 'Skills job dim',count(*) FROM skills_job_dim;
+
